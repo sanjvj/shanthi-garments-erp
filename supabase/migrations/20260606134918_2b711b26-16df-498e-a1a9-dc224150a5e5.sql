@@ -1,0 +1,1 @@
+UPDATE public.modules SET sort_order = 72 WHERE slug = 'ord';

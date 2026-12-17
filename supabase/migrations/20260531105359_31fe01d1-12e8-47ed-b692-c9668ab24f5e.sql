@@ -1,0 +1,1 @@
+UPDATE public.columns SET form_col_span = 3 WHERE table_id = '1bbef867-774b-484f-a3c9-5cea0d9de24d' AND key = 'kettu';

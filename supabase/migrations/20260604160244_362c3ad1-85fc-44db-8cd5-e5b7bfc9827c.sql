@@ -1,0 +1,5 @@
+INSERT INTO public.option_lists (id, name) VALUES ('e2222222-0000-4000-8000-000000000020', 'Saree Metres') ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.option_values (list_id, value, sort_order) VALUES
+  ('e2222222-0000-4000-8000-000000000020', '5.40', 0),
+  ('e2222222-0000-4000-8000-000000000020', '8', 1)
+ON CONFLICT DO NOTHING;

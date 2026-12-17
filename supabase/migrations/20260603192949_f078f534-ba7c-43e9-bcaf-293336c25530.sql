@@ -1,0 +1,1 @@
+ALTER TABLE public.cost_sheets ADD COLUMN IF NOT EXISTS pakkal_manual_costs jsonb NOT NULL DEFAULT '{}'::jsonb;

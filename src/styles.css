@@ -1,0 +1,634 @@
+
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@source "../src";
+
+@theme {
+  --breakpoint-3xl: 1920px;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar tokens consumed by shadcn sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* ERP semantic tokens */
+  --color-teal: var(--teal);
+  --color-teal-bg: var(--teal-bg);
+  --color-teal-fg: var(--teal-fg);
+  --color-purple: var(--purple);
+  --color-purple-bg: var(--purple-bg);
+  --color-orange: var(--orange);
+  --color-orange-bg: var(--orange-bg);
+  --color-amber: var(--amber);
+  --color-amber-bg: var(--amber-bg);
+  --color-amber-fg: var(--amber-fg);
+  --color-rust: var(--rust);
+  --color-rust-bg: var(--rust-bg);
+  --color-green: var(--green);
+  --color-green-bg: var(--green-bg);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Navy Trust palette */
+  --background: oklch(0.985 0.004 250);
+  --foreground: oklch(0.22 0.04 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.04 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.04 260);
+  --primary: oklch(0.32 0.07 255);            /* deep navy #1e3a5f */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.008 250);
+  --secondary-foreground: oklch(0.28 0.05 255);
+  --muted: oklch(0.955 0.008 250);            /* panel bg #e8edf3 */
+  --muted-foreground: oklch(0.5 0.02 255);
+  --accent: oklch(0.55 0.1 250);              /* mid blue #3b6fa0 */
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.55 0.18 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.012 250);
+  --input: oklch(0.9 0.012 250);
+  --ring: oklch(0.55 0.1 250);
+
+  /* ERP palette retuned for navy theme */
+  --teal:       #1e3a5f;
+  --teal-bg:    #e8edf3;
+  --teal-fg:    #0f1b3d;
+  --purple:     #6d28d9;
+  --purple-bg:  #ede9fe;
+  --orange:     #b45309;
+  --orange-bg:  #fef3e2;
+  --amber:      #d97706;
+  --amber-bg:   #fef3c7;
+  --amber-fg:   #78350f;
+  --rust:       #b91c1c;
+  --rust-bg:    #fee2e2;
+  --green:      #047857;
+  --green-bg:   #d1fae5;
+  --ink:        #0f1b3d;
+  --surface:    #ffffff;
+  --surface-2:  #f5f7fa;
+
+  /* Sidebar — navy */
+  --sidebar: #0f1b3d;
+  --sidebar-foreground: #cbd5e1;
+  --sidebar-primary: #3b6fa0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e3a5f;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1e2a4a;
+  --sidebar-ring: #3b6fa0;
+  --sidebar-gradient: linear-gradient(180deg, #16264f 0%, #0f1b3d 45%, #0a1430 100%);
+  --sidebar-glow: radial-gradient(120% 60% at 0% 0%, rgba(80,130,200,0.18) 0%, transparent 60%);
+}
+
+.dark {
+  --background: oklch(0.16 0.02 255);
+  --foreground: oklch(0.97 0.005 250);
+  --card: oklch(0.21 0.03 255);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: oklch(0.21 0.03 255);
+  --popover-foreground: oklch(0.97 0.005 250);
+  --primary: oklch(0.65 0.12 250);
+  --primary-foreground: oklch(0.16 0.02 255);
+  --secondary: oklch(0.27 0.03 255);
+  --secondary-foreground: oklch(0.97 0 0);
+  --muted: oklch(0.27 0.03 255);
+  --muted-foreground: oklch(0.72 0.02 250);
+  --accent: oklch(0.65 0.12 250);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.65 0.12 250);
+  --surface: oklch(0.21 0.03 255);
+  --surface-2: oklch(0.18 0.02 255);
+  --sidebar: #08122a;
+  --sidebar-foreground: #cbd5e1;
+  --sidebar-primary: #3b6fa0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e2a4a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #15203d;
+  --sidebar-ring: #3b6fa0;
+  --sidebar-gradient: linear-gradient(180deg, #0f1b3d 0%, #0a1430 50%, #060d22 100%);
+  --sidebar-glow: radial-gradient(120% 60% at 0% 0%, rgba(80,130,200,0.14) 0%, transparent 60%);
+}
+
+/* Fallbacks for browsers without oklch() support (Chrome <111, older Safari/Edge).
+   Without this, every color token resolves to transparent and dialogs/overlays
+   appear see-through on older client machines. */
+@supports not (color: oklch(0 0 0)) {
+  :root {
+    --background: #fafbfc;
+    --foreground: #1f2540;
+    --card: #ffffff;
+    --card-foreground: #1f2540;
+    --popover: #ffffff;
+    --popover-foreground: #1f2540;
+    --primary: #1e3a5f;
+    --primary-foreground: #ffffff;
+    --secondary: #eef1f5;
+    --secondary-foreground: #2a3a5a;
+    --muted: #e8edf3;
+    --muted-foreground: #6b7a90;
+    --accent: #3b6fa0;
+    --accent-foreground: #ffffff;
+    --destructive: #b91c1c;
+    --destructive-foreground: #ffffff;
+    --border: #dde2ea;
+    --input: #dde2ea;
+    --ring: #3b6fa0;
+  }
+  .dark {
+    --background: #0f172a;
+    --foreground: #f1f5f9;
+    --card: #1e293b;
+    --card-foreground: #f1f5f9;
+    --popover: #1e293b;
+    --popover-foreground: #f1f5f9;
+    --primary: #60a5fa;
+    --primary-foreground: #0f172a;
+    --secondary: #334155;
+    --secondary-foreground: #f1f5f9;
+    --muted: #334155;
+    --muted-foreground: #94a3b8;
+    --accent: #3b6fa0;
+    --accent-foreground: #ffffff;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: rgba(255,255,255,0.12);
+    --input: rgba(255,255,255,0.15);
+    --ring: #60a5fa;
+    --surface: #1e293b;
+    --surface-2: #172033;
+  }
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { font-size: 12px; }
+  @media (min-width: 768px)  { html { font-size: 13px; } }
+  @media (min-width: 1536px) { html { font-size: 13.5px; } }
+  @media (min-width: 1920px) { html { font-size: 14.5px; } }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ERP utilities */
+.erp-panel {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 27, 61, 0.04), 0 0 0 1px rgba(15, 27, 61, 0.01);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.erp-panel:hover { box-shadow: 0 8px 24px -12px rgba(15, 27, 61, 0.12); }
+.erp-panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-bottom: 1px solid var(--color-border);
+  background: var(--color-card);
+  border-top-left-radius: 12px; border-top-right-radius: 12px;
+}
+.erp-panel-title {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em;
+}
+.erp-panel-body { padding: 14px 16px; }
+
+.erp-toolbar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: 10px; padding: 10px 12px;
+}
+
+.erp-section-title {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+  padding-bottom: 12px; margin-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+.erp-section-title h1, .erp-section-title h2 {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: 20px; font-weight: 700; color: var(--ink);
+  display: flex; align-items: center; gap: 10px; letter-spacing: -0.02em;
+}
+
+.erp-pill {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ERP table - modern light variant */
+.erp-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+.erp-tbl thead th {
+  background: #fafbfc;
+  color: #6b7280;
+  padding: 11px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky; top: 0; z-index: 1;
+  white-space: nowrap;
+}
+.erp-tbl thead th:first-child { padding-left: 18px; border-top-left-radius: 12px; }
+.erp-tbl thead th:last-child { padding-right: 18px; border-top-right-radius: 12px; }
+.erp-tbl tbody td {
+  padding: 4px 8px;
+  text-align: left;
+  border-bottom: 1px solid #f1f3f6;
+  background: #ffffff;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: background 0.12s ease;
+}
+.erp-tbl tbody td:first-child {
+  padding-left: 18px;
+  color: #9ca3af;
+  font-weight: 600;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.erp-tbl tbody td:last-child { padding-right: 14px; text-align: right; }
+.erp-tbl tbody tr:hover td { background: #f8fafc; }
+.erp-tbl tbody tr:last-child td { border-bottom: none; }
+.erp-tbl tbody tr:last-child td:first-child { border-bottom-left-radius: 12px; }
+.erp-tbl tbody tr:last-child td:last-child { border-bottom-right-radius: 12px; }
+
+/* Sticky first/last columns for horizontal scroll */
+.erp-tbl thead th.erp-sticky-l { position: sticky; left: 0; z-index: 3; background: #fafbfc; box-shadow: inset -1px 0 0 #e5e7eb; }
+.erp-tbl thead th.erp-sticky-r { position: sticky; right: 0; z-index: 3; background: #fafbfc; box-shadow: inset 1px 0 0 #e5e7eb; }
+.erp-tbl tbody td.erp-sticky-l { position: sticky; left: 0; z-index: 2; background: #ffffff; box-shadow: inset -1px 0 0 #f1f3f6; }
+.erp-tbl tbody td.erp-sticky-r { position: sticky; right: 0; z-index: 2; background: #ffffff; box-shadow: inset 1px 0 0 #f1f3f6; }
+.erp-tbl tbody tr:hover td.erp-sticky-l,
+.erp-tbl tbody tr:hover td.erp-sticky-r { background: #f8fafc; }
+
+
+.erp-tbl td input[type="text"],
+.erp-tbl td input[type="number"],
+.erp-tbl td input[type="date"],
+.erp-tbl td select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 12.5px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  outline: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.12s ease;
+}
+.erp-tbl td input:hover, .erp-tbl td select:hover { background: #f3f4f6; }
+.erp-tbl td input:focus, .erp-tbl td select:focus {
+  background: #ffffff;
+  border-color: #3b6fa0;
+  box-shadow: 0 0 0 3px rgba(59, 111, 160, 0.12);
+}
+.erp-tbl td input[type="checkbox"] { width: 16px; height: 16px; accent-color: #1e3a5f; cursor: pointer; }
+
+.erp-auto {
+  display: inline-flex; align-items: center;
+  padding: 3px 9px; border-radius: 6px;
+  background: #ecfdf5 !important; color: #047857 !important; font-weight: 600;
+  font-size: 11.5px; font-variant-numeric: tabular-nums;
+}
+.erp-neg {
+  display: inline-flex; align-items: center;
+  padding: 3px 9px; border-radius: 6px;
+  background: #fef2f2 !important; color: #b91c1c !important; font-weight: 600;
+  font-size: 11.5px; font-variant-numeric: tabular-nums;
+}
+
+/* KPI cards - modern light with colored accent */
+.erp-kpi {
+  border-radius: 14px;
+  padding: 16px 18px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--ink);
+  min-height: 100px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(15, 27, 61, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.erp-kpi::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--kpi-stripe, linear-gradient(180deg, #1e3a5f, #3b6fa0));
+  border-radius: 14px 0 0 14px;
+}
+.erp-kpi:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 28px -16px rgba(15, 27, 61, 0.22);
+}
+.erp-kpi .val {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: 28px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.erp-kpi .lbl {
+  font-size: 10.5px; font-weight: 600; color: #6b7280;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.erp-kpi .unit { font-size: 11px; color: #9ca3af; margin-top: 2px; font-weight: 500; }
+.erp-kpi--sm { min-height: 84px; padding: 12px 14px; border-radius: 12px; }
+.erp-kpi--sm .val { font-size: 22px; }
+.erp-kpi--sm::before { border-radius: 12px 0 0 12px; }
+
+/* Colored KPI variant: solid colored box with white text */
+.erp-kpi.erp-kpi--color,
+.dark .erp-kpi.erp-kpi--color {
+  background: linear-gradient(135deg, var(--kpi-accent, #3b6fa0) 0%, color-mix(in oklab, var(--kpi-accent, #3b6fa0) 70%, #0f1b3d) 100%);
+  border-color: color-mix(in oklab, var(--kpi-accent, #3b6fa0) 70%, #000000);
+  box-shadow: 0 6px 16px -8px color-mix(in oklab, var(--kpi-accent, #3b6fa0) 60%, transparent);
+}
+.erp-kpi.erp-kpi--color::before { display: none; }
+.erp-kpi.erp-kpi--color .lbl,
+.dark .erp-kpi.erp-kpi--color .lbl { color: rgba(255, 255, 255, 0.85); }
+.erp-kpi.erp-kpi--color .val,
+.dark .erp-kpi.erp-kpi--color .val { color: #ffffff; }
+.erp-kpi.erp-kpi--color .unit,
+.dark .erp-kpi.erp-kpi--color .unit { color: rgba(255, 255, 255, 0.75); }
+.erp-kpi.erp-kpi--color:hover {
+  border-color: color-mix(in oklab, var(--kpi-accent, #3b6fa0) 85%, #ffffff);
+  box-shadow: 0 12px 28px -12px color-mix(in oklab, var(--kpi-accent, #3b6fa0) 75%, transparent);
+}
+
+/* Dark-mode overrides for ERP utilities */
+.dark .erp-tbl thead th {
+  background: var(--color-muted);
+  color: var(--color-muted-foreground);
+  border-bottom-color: var(--color-border);
+}
+.dark .erp-tbl tbody td {
+  background: var(--color-card);
+  color: var(--color-card-foreground);
+  border-bottom-color: var(--color-border);
+}
+.dark .erp-tbl tbody tr:hover td {
+  background: color-mix(in oklab, var(--color-card) 80%, white 20%);
+}
+.dark .erp-tbl td input,
+.dark .erp-tbl td select { color: var(--color-card-foreground); }
+.dark .erp-tbl td input:hover,
+.dark .erp-tbl td select:hover { background: var(--color-muted); }
+.dark .erp-tbl td input:focus,
+.dark .erp-tbl td select:focus { background: var(--color-card); }
+
+.dark .erp-kpi {
+  background: var(--color-card);
+  color: var(--color-card-foreground);
+  border-color: var(--color-border);
+}
+.dark .erp-kpi .val { color: var(--color-card-foreground); }
+.dark .erp-kpi .lbl,
+.dark .erp-kpi .unit { color: var(--color-muted-foreground); }
+.dark .erp-kpi:hover {
+  border-color: color-mix(in oklab, var(--color-border) 40%, var(--color-foreground) 60%);
+}
+
+.dark .erp-panel-title { color: var(--color-card-foreground); }
+.dark .erp-section-title h1,
+.dark .erp-section-title h2 { color: var(--color-foreground); }
+
+.dark .erp-auto {
+  background: color-mix(in oklab, var(--green-bg) 22%, transparent) !important;
+  color: #6ee7b7 !important;
+}
+.dark .erp-neg {
+  background: color-mix(in oklab, var(--rust-bg) 22%, transparent) !important;
+  color: #fca5a5 !important;
+}
+
+
+
+/* Mobile row card */
+.erp-card {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-card);
+  padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  box-shadow: 0 1px 2px rgba(15,27,61,0.04);
+}
+.erp-card + .erp-card { margin-top: 10px; }
+.erp-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--color-border);
+}
+.erp-card-head .idx {
+  font-size: 12px; font-weight: 700; color: var(--color-foreground);
+}
+.erp-card-field { display: flex; flex-direction: column; gap: 4px; }
+.erp-card-field > label {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--color-muted-foreground);
+}
+.erp-card-input, .erp-card-input select, .erp-card-input input {
+  width: 100%; min-height: 40px;
+  font-size: 16px; /* prevent iOS zoom */
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: inherit; outline: none;
+}
+.erp-card-input input:focus, .erp-card-input select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 25%, transparent);
+}
+.erp-card-check {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-background);
+}
+.erp-card-check label { font-size: 13px; color: var(--color-foreground); }
+.erp-card-check input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); }
+.erp-card-readonly {
+  min-height: 40px; padding: 8px 10px;
+  border: 1px dashed var(--color-border); border-radius: 6px;
+  background: var(--surface-2); color: var(--color-muted-foreground);
+  font-size: 14px; display: flex; align-items: center;
+}
+
+/* Responsive density: tighten tables and KPI tiles on phones,
+   relax them on large desktops. */
+@media (max-width: 640px) {
+  .erp-tbl { font-size: 11.5px; }
+  .erp-tbl thead th { padding: 8px 8px; font-size: 9.5px; letter-spacing: 0.06em; }
+  .erp-tbl tbody td { padding: 3px 6px; }
+  .erp-tbl tbody td:first-child { padding-left: 10px; }
+  .erp-tbl tbody td:last-child  { padding-right: 10px; }
+  .erp-tbl td input[type="text"],
+  .erp-tbl td input[type="number"],
+  .erp-tbl td input[type="date"],
+  .erp-tbl td select { font-size: 12px; padding: 4px 6px; }
+
+  .erp-kpi { padding: 12px 14px; min-height: 84px; border-radius: 12px; }
+  .erp-kpi .val { font-size: 22px; }
+  .erp-kpi .lbl { font-size: 9.5px; }
+
+  .erp-panel-body { padding: 10px 12px; }
+  .erp-panel-header { padding: 10px 12px; }
+}
+@media (min-width: 1920px) {
+  .erp-tbl { font-size: 13.5px; }
+  .erp-kpi .val { font-size: 32px; }
+  .erp-panel-body { padding: 18px 22px; }
+}
+
+/* Wrap any table to allow horizontal scroll inside its container */
+.erp-tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ============================================================
+   Dark mode contrast patches
+   The dashboards and entry-form dialogs use hardcoded light
+   palette values (white surfaces, ink text, light borders).
+   Remap them to dark-mode tokens so the same markup remains
+   legible without touching dozens of components.
+   ============================================================ */
+.dark .bg-white,
+.dark .bg-\[\#fafbfd\],
+.dark .bg-\[\#fafbfc\],
+.dark .bg-\[\#f5f7fb\],
+.dark .bg-\[\#f8fafc\],
+.dark .bg-\[\#f1f5f9\],
+.dark .bg-\[\#eef2f7\] {
+  background-color: var(--color-card) !important;
+}
+.dark .bg-\[\#e8edf3\],
+.dark .bg-\[\#e8edf3\]\/40,
+.dark .bg-\[\#e8edf3\]\/60 {
+  background-color: var(--color-muted) !important;
+}
+.dark .hover\:bg-\[\#fafbfd\]:hover,
+.dark .hover\:bg-\[\#e8edf3\]:hover {
+  background-color: color-mix(in oklab, var(--color-card) 70%, white 30%) !important;
+}
+
+/* Gradient stops baked into dashboard panels */
+.dark .from-white { --tw-gradient-from: var(--color-card) !important; }
+.dark .to-\[\#fafbfd\] { --tw-gradient-to: var(--color-card) !important; }
+.dark .from-\[\#f1f5fa\] { --tw-gradient-from: var(--color-card) !important; }
+.dark .to-\[\#e8edf3\] { --tw-gradient-to: var(--color-muted) !important; }
+.dark .from-\[\#fef3c7\]\/60 { --tw-gradient-from: color-mix(in oklab, var(--amber-bg) 18%, transparent) !important; }
+
+/* Ink-colored text on light surfaces */
+.dark .text-\[\#0f1b3d\],
+.dark .text-\[\#1e3a5f\] {
+  color: var(--color-card-foreground) !important;
+}
+.dark .text-\[\#3b6fa0\] {
+  color: color-mix(in oklab, var(--color-card-foreground) 70%, var(--color-muted-foreground) 30%) !important;
+}
+.dark .hover\:text-\[\#0f1b3d\]:hover {
+  color: var(--color-card-foreground) !important;
+}
+
+/* Hairline borders defined in the light palette */
+.dark .border-\[\#e8edf3\],
+.dark .border-\[\#eef1f6\],
+.dark .border-\[\#1e3a5f\]\/10,
+.dark .border-\[\#1e3a5f\]\/15,
+.dark .border-\[\#1e3a5f\]\/20,
+.dark .border-\[\#1e3a5f\]\/30,
+.dark .border-\[\#0f1b3d\]\/10,
+.dark .border-\[\#3b6fa0\]\/30 {
+  border-color: var(--color-border) !important;
+}
+
+/* shadcn Inputs / Textareas / Select triggers — ensure crisp
+   field outlines and readable text/placeholder in dark mode. */
+.dark input,
+.dark textarea,
+.dark select {
+  color: var(--color-foreground);
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--color-muted-foreground);
+  opacity: 0.85;
+}
+
+/* Mini stat tiles that hardcode emerald/rose/amber/indigo light bg */
+.dark .bg-emerald-50 { background-color: color-mix(in oklab, #047857 22%, transparent) !important; }
+.dark .bg-rose-50    { background-color: color-mix(in oklab, #b91c1c 22%, transparent) !important; }
+.dark .bg-amber-50   { background-color: color-mix(in oklab, #d97706 22%, transparent) !important; }
+.dark .text-emerald-700, .dark .text-emerald-800 { color: #6ee7b7 !important; }
+.dark .text-rose-700,    .dark .text-rose-800    { color: #fca5a5 !important; }
+.dark .text-amber-700,   .dark .text-amber-800   { color: #fcd34d !important; }
+.dark .border-emerald-200 { border-color: color-mix(in oklab, #047857 40%, transparent) !important; }
+.dark .border-rose-200    { border-color: color-mix(in oklab, #b91c1c 40%, transparent) !important; }
+.dark .border-amber-200   { border-color: color-mix(in oklab, #d97706 40%, transparent) !important; }
+
+/* Dark-mode text contrast safety net */
+.dark .design-chip { color: var(--color-foreground) !important; }
+.dark .text-slate-700, .dark .text-slate-800, .dark .text-slate-900 { color: var(--color-foreground) !important; }
+.dark .text-slate-500, .dark .text-slate-600 { color: var(--color-muted-foreground) !important; }
+.dark [data-slot="dialog-content"] label,
+.dark [role="dialog"] label { color: var(--color-foreground); }
+.dark .erp-tbl tbody td { color: var(--color-card-foreground); }

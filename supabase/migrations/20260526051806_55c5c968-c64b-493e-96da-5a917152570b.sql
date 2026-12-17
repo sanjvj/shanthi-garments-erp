@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.handle_new_user_role() FROM authenticated; REVOKE EXECUTE ON FUNCTION public.handle_new_user_profile() FROM authenticated;

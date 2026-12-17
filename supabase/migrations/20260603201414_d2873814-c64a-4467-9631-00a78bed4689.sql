@@ -1,0 +1,1 @@
+ALTER TABLE public.cost_sheets ADD COLUMN IF NOT EXISTS boil_rate_override numeric;

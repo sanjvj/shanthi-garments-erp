@@ -1,0 +1,2 @@
+INSERT INTO columns (id, table_id, key, label, data_type, sort_order, unit, hidden)
+VALUES (gen_random_uuid(), '1bbef867-774b-484f-a3c9-5cea0d9de24d', 'total_amount', 'Total Amount', 'number', 14, 'INR', false);

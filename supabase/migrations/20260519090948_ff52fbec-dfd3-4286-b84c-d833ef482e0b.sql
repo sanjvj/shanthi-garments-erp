@@ -1,0 +1,2 @@
+INSERT INTO public.columns (table_id, key, label, data_type, options_list_id, sort_order, hidden)
+VALUES ('73b04753-5f7b-4df1-be0b-5d6989734f4e', 'outsource_name', 'Outsource Name', 'select', 'b1111111-0000-4000-8000-000000000002', 75, false);

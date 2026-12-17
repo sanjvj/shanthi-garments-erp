@@ -1,0 +1,1 @@
+UPDATE public.columns SET form_col_span = 3 WHERE key = 'pakkal_sets' AND data_type = 'pakkal_details';

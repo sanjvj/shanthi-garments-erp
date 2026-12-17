@@ -1,0 +1,1 @@
+DELETE FROM public.columns WHERE key = 'bellu_type' AND table_id IN (SELECT id FROM public.module_tables WHERE name = 'Pakkal');
